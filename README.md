@@ -1,20 +1,12 @@
-# kharchlog.in → kharchlog.com (GitHub Pages redirect)
+# kharchlog.in to kharchlog.com
 
-Repo: https://github.com/Ahmedhussainpvtt/kharchlog-forwarding
+Every known Kharch Log URL on `kharchlog.in` soft-redirects to the same path on `kharchlog.com`.
+`robots.txt` blocks indexing of `.in` so Search Console keeps the real site on `.com`.
 
-Every path (e.g. `/features/?utm_source=chatgpt.com`) sends the browser to the same path on **kharchlog.com**.
+GitHub Pages cannot send a true HTTP 301. For a permanent 301 on every path (best for SEO), put `kharchlog.in` on Cloudflare free DNS and add a redirect rule:
+`kharchlog.in/*` -> `https://kharchlog.com/$1` (301).
 
-## Enable GitHub Pages
-
-Repo → **Settings → Pages**:
-- Source: **Deploy from a branch**
-- Branch: **main** / **/(root)**
-- Custom domain: **kharchlog.in** (CNAME file is in the repo)
-
-## DNS (GoDaddy)
-
-1. Turn **OFF** Domain Forwarding for `kharchlog.in`
-2. Add:
+## DNS (GoDaddy), if still on GitHub Pages
 
 | Type | Name | Value |
 |------|------|--------|
@@ -24,7 +16,4 @@ Repo → **Settings → Pages**:
 | A | `@` | `185.199.111.153` |
 | CNAME | `www` | `Ahmedhussainpvtt.github.io` |
 
-3. Wait for DNS + HTTPS (~10–30 min)
-
-Test: `https://kharchlog.in/features/?utm_source=chatgpt.com`
-→ `https://kharchlog.com/features/?utm_source=chatgpt.com`
+Turn **OFF** GoDaddy Domain Forwarding while using GitHub Pages.
